@@ -1,0 +1,794 @@
+/* ======================================================
+   ATIVIDADES - GADO GESTOR
+   CSS organizado e padronizado com a tela Home
+====================================================== */
+
+/* 1. ESTRUTURA E CABEÇALHO */
+body {
+    background: #F5F0EA;
+    color: #333;
+}
+
+.pagina-atividades {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+    background: transparent;
+}
+
+.cabecalho-atividades {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.cabecalho-atividades h1 {
+    margin: 0 0 5px;
+    color: #1F4724;
+    font-size: 27px;
+}
+
+.cabecalho-atividades p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.btn-nova-atividade {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: #1F4724;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    transition: background .2s;
+}
+
+.btn-nova-atividade:hover {
+    background: #17371B;
+}
+
+/* 2. PAINEL, FILTROS E NAVEGAÇÃO DO MÊS */
+.painel-lista-atividades {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #E5DFD6;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+}
+
+.filtros-atividades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 0 10px 12px;
+    border-bottom: 1px solid #E5DFD6;
+}
+
+.filtro-atividade {
+    padding: 0 0 3px;
+    border: 0;
+    background: transparent;
+    color: #666;
+    font: inherit;
+    cursor: pointer;
+}
+
+.filtro-atividade span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.filtro-atividade.ativo {
+    color: #1F4724;
+    font-weight: bold;
+}
+
+.filtro-atividade.ativo::after {
+    display: none;
+}
+
+.navegacao-mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px 8px;
+    color: #1F4724;
+}
+
+.navegacao-mes strong {
+    font-size: 14px;
+}
+
+.botoes-mes {
+    display: flex;
+    gap: 5px;
+}
+
+.botoes-mes a {
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #1F4724;
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.botoes-mes a:hover {
+    background: #17371B;
+}
+
+/* 3. CABEÇALHO E LISTA DE ATIVIDADES */
+.cabecalho-lista-tarefas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 10px;
+}
+
+.cabecalho-lista-tarefas h2 {
+    margin: 0 0 3px;
+    color: #1F4724;
+    font-size: 15px;
+}
+
+.cabecalho-lista-tarefas p {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.contador-lista {
+    display: none;
+}
+
+.lista-tarefas {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 430px;
+    padding: 12px 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 14px;
+    background: #F5F0EA;
+}
+
+.lista-tarefas::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lista-tarefas::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #C9D1D7;
+}
+
+.lista-tarefas::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 4. CARD INDIVIDUAL DA ATIVIDADE */
+.tarefa-item {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 58px 76px 48px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 4px;
+    border-bottom: 1px solid #E8E2D9;
+}
+
+.tarefa-item:last-of-type {
+    border-bottom: 0;
+}
+
+.tarefa-item[hidden],
+.estado-filtro-vazio[hidden] {
+    display: none !important;
+}
+
+.tarefa-horario,
+.tarefa-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: #666;
+    font-size: 11px;
+    text-align: center;
+}
+
+.tarefa-horario {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.tarefa-horario strong {
+    color: #1F4724;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tarefa-data {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 11px;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+.tarefa-data span,
+.tarefa-data strong {
+    white-space: nowrap;
+}
+
+.tarefa-horario i,
+.tarefa-data i {
+    display: inline-block;
+    color: #888;
+}
+
+/* O detalhe de linha do tempo não é exibido no layout atual */
+.timeline-ponto,
+.lista-tarefas:has(.tarefa-item)::before {
+    display: none !important;
+}
+
+/* 5. ÍCONES DE CATEGORIA */
+.tarefa-categoria-icone {
+    grid-column: 3;
+    grid-row: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: #1F4724;
+    background: #E3EACB;
+    font-size: 18px;
+}
+
+/* Cores específicas das categorias */
+.tarefa-categoria-icone.categoria-secagem {
+    background: #F1DDDD;
+    color: #A74C4C;
+}
+
+.tarefa-categoria-icone.categoria-pulverizacao {
+    background: #D4D4FF;
+    color: #292B7E;
+}
+
+.tarefa-categoria-icone.categoria-vacinaAnti {
+    background: #CBFDD2;
+    color: #31A340;
+}
+
+.tarefa-categoria-icone.categoria-vacinaRepro {
+    background: #FFBFD7;
+    color: #F1387F;
+}
+
+.tarefa-categoria-icone.categoria-alimentacao {
+    background: #EEE7CE;
+    color: #8C7628;
+}
+
+.tarefa-categoria-icone.categoria-limpeza {
+    background: #DCE5EF;
+    color: #3C5E7B;
+}
+
+.tarefa-categoria-icone.categoria-outro {
+    background: #E6DDEC;
+    color: #674C7D;
+}
+
+/* 6. INFORMAÇÕES, STATUS E AÇÕES DO CARD */
+.tarefa-conteudo {
+    grid-column: 4;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+    border: 1px solid #D8E2BD;
+    border-radius: 13px;
+    background: #E3EACB;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, .06);
+}
+
+.tarefa-conteudo h3 {
+    margin: 0 0 5px;
+    color: #1F4724;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-descricao {
+    margin: 0 0 7px;
+    color: #555;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.tarefa-detalhes span {
+    color: #666;
+    font-size: 11px;
+}
+
+.tarefa-detalhes i {
+    display: inline-block;
+    margin-right: 3px;
+}
+
+.tarefa-item .status {
+    grid-column: 5;
+    grid-row: 1;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.tarefa-item .status.pendente {
+    color: #987522;
+}
+
+.tarefa-item .status.concluida {
+    color: #1F4724;
+}
+
+.tarefa-acoes {
+    grid-column: 6;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.tarefa-acoes form {
+    margin: 0;
+}
+
+.tarefa-acoes button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #E8E2D9;
+    border-radius: 8px;
+    background: #fff;
+    color: #1F4724;
+    cursor: pointer;
+}
+
+.tarefa-acoes button:hover {
+    background: #E3EACB;
+}
+
+.tarefa-acoes .btn-excluir {
+    color: #B23B3B;
+}
+
+.tarefa-acoes .btn-excluir:hover {
+    background: #FFF0F0;
+}
+
+/* 7. ESTADOS DE LISTA VAZIA */
+.estado-lista-vazia,
+.estado-filtro-vazio {
+    padding: 90px 15px;
+    color: #666;
+    text-align: center;
+}
+
+.estado-lista-icone {
+    margin-bottom: 12px;
+    color: #777;
+    font-size: 28px;
+}
+
+.estado-lista-icone i {
+    font-size: 28px;
+}
+
+.estado-lista-vazia h3,
+.estado-filtro-vazio h3 {
+    margin: 0 0 6px;
+    color: #333;
+    font-size: 15px;
+}
+
+.estado-lista-vazia p,
+.estado-filtro-vazio p {
+    margin: 0;
+    color: #666;
+    font-size: 12px;
+}
+
+.estado-filtro-vazio > i {
+    margin-bottom: 10px;
+    color: #777;
+    font-size: 26px;
+}
+
+/* 8. MODAL DE CADASTRO DE ATIVIDADE */
+.modal-atividade {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 35, 25, .48);
+}
+
+.modal-atividade.aberto {
+    display: flex;
+}
+
+.modal-atividade-conteudo {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    border: 1px solid #E5DFD6;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .18);
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.modal-cabecalho h2 {
+    margin: 0;
+    color: #1F4724;
+    font-size: 23px;
+}
+
+.modal-cabecalho p {
+    margin: 5px 0 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.modal-cabecalho > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #F5F0EA;
+    color: #555;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.modal-cabecalho > button:hover {
+    background: #E9E2D9;
+}
+
+.modal-atividade-conteudo form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.linha-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo-form label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-form input,
+.campo-form select,
+.campo-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #D9D4CC;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo-form input:focus,
+.campo-form select:focus,
+.campo-form textarea:focus {
+    border-color: #1F4724;
+    box-shadow: 0 0 0 3px rgba(31, 71, 36, .1);
+}
+
+.campo-form textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.campo-form .ajuda-animal {
+    margin-top: 0;
+    color: #777;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.modal-botoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.modal-botoes button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 22px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-cancelar {
+    border: 1px solid #D9D4CC;
+    background: #fff;
+    color: #555;
+}
+
+.btn-cancelar:hover {
+    background: #F5F0EA;
+}
+
+.btn-salvar {
+    border: 0;
+    background: #1F4724;
+    color: #fff;
+}
+
+.btn-salvar:hover {
+    background: #17371B;
+}
+
+/* 9. PESQUISA E SELEÇÃO DE ANIMAIS NO MODAL */
+.campo-pesquisa-animal {
+    position: relative;
+    align-self: start;
+    min-width: 0;
+    height: fit-content;
+}
+
+.resultados-animais {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10010;
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid #D9DFD5;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+.resultados-animais.aberto {
+    display: block;
+}
+
+.opcao-animal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 11px 13px;
+    border: 0;
+    border-bottom: 1px solid #EEE;
+    background: #fff;
+    color: #333;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.opcao-animal:hover,
+.opcao-animal:focus {
+    outline: none;
+    background: #F1F5EF;
+}
+
+.opcao-animal strong {
+    color: #1F4724;
+    font-size: 13px;
+}
+
+.opcao-animal span,
+.sem-animal {
+    color: #777;
+    font-size: 11px;
+}
+
+.sem-animal {
+    padding: 12px;
+}
+
+.ajuda-animal {
+    margin-top: 5px;
+    color: #888;
+    font-size: 11px;
+}
+
+/* 10. RESPONSIVIDADE */
+@media (max-width: 1100px) {
+    .tarefa-item {
+        grid-template-columns: 52px 68px 42px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .tarefa-categoria-icone {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+    }
+
+    .tarefa-item .status,
+    .tarefa-acoes {
+        grid-column: 4;
+        grid-row: auto;
+        justify-self: start;
+    }
+
+    .tarefa-acoes {
+        margin-top: 2px;
+    }
+}
+
+@media (max-width: 900px) {
+    .pagina-atividades {
+        padding: 20px 14px;
+    }
+
+    .painel-lista-atividades {
+        padding: 16px 12px;
+        border-radius: 16px;
+    }
+
+    .lista-tarefas {
+        height: 430px;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagina-atividades {
+        padding: 18px 12px;
+    }
+
+    .cabecalho-atividades {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lista-tarefas {
+        padding: 8px;
+    }
+
+    .tarefa-item {
+        grid-template-columns: 52px 42px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .tarefa-horario {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .tarefa-data {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .tarefa-categoria-icone {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .tarefa-conteudo {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        padding: 10px;
+    }
+
+    .tarefa-item .status,
+    .tarefa-acoes {
+        grid-column: 3;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .modal-atividade {
+        padding: 12px;
+    }
+
+    .modal-atividade-conteudo {
+        padding: 20px 16px;
+    }
+
+    .linha-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .modal-botoes {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .modal-botoes button {
+        width: 100%;
+    }
+}

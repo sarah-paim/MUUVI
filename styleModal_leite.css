@@ -1,0 +1,223 @@
+/* =====================================================
+   FUNDO DO MODAL
+===================================================== */
+
+#modalLeite.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+
+/* =====================================================
+   CAIXA INTERNA
+===================================================== */
+
+#modalLeite .modal-conteudo {
+    width: 100%;
+    max-width: 700px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.20);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+
+/* =====================================================
+   CABEÇALHO
+===================================================== */
+
+#modalLeite .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+#modalLeite .modal-header h2 {
+    margin: 0;
+    font-size: 30px;
+    color: #1E5631;
+}
+
+#modalLeite .modal-header p {
+    margin: 6px 0 0;
+    color: #6B7280;
+    font-size: 14px;
+}
+
+#modalLeite .fechar {
+    font-size: 28px;
+    cursor: pointer;
+    color: #9CA3AF;
+    transition: .2s;
+}
+
+#modalLeite .fechar:hover {
+    color: #374151;
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+#modalLeite .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+#modalLeite .full {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   CAMPOS
+===================================================== */
+
+#modalLeite .campo {
+    position: relative;
+}
+
+#modalLeite .campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1E5631;
+    font-size: 14px;
+}
+
+#modalLeite .required::after {
+    content: " *";
+    color: #DC2626;
+}
+
+#modalLeite .campo input,
+#modalLeite .campo select,
+#modalLeite .campo textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: .2s;
+    background: #fff;
+}
+
+#modalLeite .campo textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#modalLeite .campo input:focus,
+#modalLeite .campo select:focus,
+#modalLeite .campo textarea:focus {
+    border-color: #1E5631;
+    box-shadow: 0 0 0 3px rgba(30, 86, 49, .12);
+}
+
+
+/* =====================================================
+   PESQUISA DE VACAS
+===================================================== */
+
+.campo-pesquisa-vaca {
+    position: relative;
+}
+
+#resultados-vacas {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    margin-top: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 99999;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.resultado-vaca {
+    padding: 12px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #E5E7EB;
+    transition: .2s;
+}
+
+.resultado-vaca:last-child {
+    border-bottom: none;
+}
+
+.resultado-vaca:hover {
+    background: #F3F4F6;
+}
+
+
+/* =====================================================
+   BOTÕES
+===================================================== */
+
+#modalLeite .acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+#modalLeite .btn-cancelar {
+    background: #ECECEC;
+    color: #374151;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#modalLeite .btn-salvar {
+    background: #1E5631;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#modalLeite .btn-salvar:hover {
+    background: #184827;
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 640px) {
+
+    #modalLeite .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #modalLeite .modal-conteudo {
+        padding: 20px;
+    }
+
+}
